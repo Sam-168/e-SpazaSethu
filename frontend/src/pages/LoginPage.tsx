@@ -62,34 +62,33 @@ export default function LoginPage() {
     };
 
     return (
-        <main className="grid min-h-screen bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(30rem,0.82fr)]">
-            <section className="hidden border-r border-brand-800 bg-brand-700 px-12 py-10 text-white lg:flex lg:flex-col lg:justify-between">
+        <main className="grid min-h-screen grid-rows-[auto_1fr] bg-canvas lg:grid-cols-[minmax(24rem,0.8fr)_minmax(30rem,1fr)] lg:grid-rows-1">
+            <section className="flex min-h-44 flex-col justify-between border-r border-brand-800 bg-brand-700 px-5 py-6 text-white lg:px-12 lg:py-10">
                 <div className="flex items-center gap-3 text-lg font-semibold">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-brand-700">
+                    <span className="grid h-11 w-11 place-items-center rounded-lg bg-white text-brand-700">
                         <Store aria-hidden="true" className="h-6 w-6" />
                     </span>
                     e-SpazaSethu
                 </div>
-                <div className="max-w-xl pb-14">
-                    <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-brand-100">Your shop, clearly managed</p>
-                    <h1 className="text-5xl font-semibold leading-[1.08] tracking-tight">Sales and stock without the paperwork.</h1>
-                    <p className="mt-6 max-w-lg text-lg leading-8 text-brand-50">A straightforward workspace built for the pace of a neighbourhood spaza shop.</p>
+                <p className="mt-5 max-w-xs text-xl font-medium leading-snug lg:hidden">Scan. Sell. Keep stock in step.</p>
+                <div className="hidden max-w-xl lg:block">
+                    <p className="mb-4 text-sm font-medium text-brand-100">Made for the shop counter</p>
+                    <h1 className="text-5xl font-medium leading-[1.08] tracking-tight">Scan. Sell. Keep stock in step.</h1>
+                    <p className="mt-6 max-w-lg text-lg leading-8 text-brand-50">A straightforward workspace for the pace of a neighbourhood spaza shop.</p>
+                    <ol className="mt-12 max-w-sm border-b border-white/30 text-sm">
+                        <li className="flex gap-6 border-t border-white/30 py-3"><span className="text-brand-100">01</span> Scan a product</li>
+                        <li className="flex gap-6 border-t border-white/30 py-3"><span className="text-brand-100">02</span> Complete the sale</li>
+                        <li className="flex gap-6 border-t border-white/30 py-3"><span className="text-brand-100">03</span> Keep stock up to date</li>
+                    </ol>
                 </div>
-                <p className="text-sm text-brand-100">Secure access for owners and cashiers</p>
+                <p className="hidden text-sm text-brand-100 lg:block">Secure access for owners and cashiers</p>
             </section>
 
-            <section className="flex items-center justify-center px-5 py-10 sm:px-10">
+            <section className="flex items-center justify-center bg-white px-5 py-10 sm:px-10">
                 <div className="w-full max-w-md">
-                    <div className="mb-10 flex items-center gap-3 lg:hidden">
-                        <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-700 text-white">
-                            <Store aria-hidden="true" className="h-6 w-6" />
-                        </span>
-                        <span className="text-lg font-semibold text-ink">e-SpazaSethu</span>
-                    </div>
-
                     <div className="mb-8">
-                        <p className="text-sm font-semibold text-brand-700">Welcome back</p>
-                        <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink">Sign in to your store</h2>
+                        <p className="text-sm font-medium text-brand-700">Store access</p>
+                        <h2 className="mt-2 text-3xl font-medium tracking-tight text-ink">Sign in to your store</h2>
                         <p className="mt-2 text-base text-muted">Use the account provided by your store administrator.</p>
                     </div>
 

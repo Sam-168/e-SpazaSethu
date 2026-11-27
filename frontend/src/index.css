@@ -19,15 +19,15 @@
     --color-warning-500: #f26a2e;
     --color-warning-700: #c2410c;
     --color-ink: #111827;
-    --color-muted: #667085;
-    --color-canvas: #fcfdfc;
-    --color-line: #d9e0de;
+    --color-muted: #5b6674;
+    --color-canvas: #fdfefd;
+    --color-line: #dce3e1;
 }
 
 :root {
     font-family: "Geist Variable", "Geist", Arial, sans-serif;
     color: #111827;
-    background: #fcfdfc;
+    background: #fdfefd;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -42,12 +42,13 @@ body,
     min-width: 320px;
     min-height: 100%;
     margin: 0;
-    background: #fcfdfc;
+    background: #fdfefd;
 }
 
 body {
     min-height: 100vh;
     min-height: 100dvh;
+    font-variant-numeric: tabular-nums;
 }
 
 button,
@@ -69,7 +70,7 @@ a[href] { cursor: pointer; }
 @layer components {
     .app-page {
         width: 100%;
-        max-width: 64rem;
+        max-width: 72rem;
         margin-inline: auto;
         padding: 1.25rem 1rem 7rem;
     }
@@ -93,8 +94,8 @@ a[href] { cursor: pointer; }
 @media (min-width: 768px) {
     @layer components {
         .app-page {
-            padding-inline: 1.5rem;
-            padding-top: 1.75rem;
+            padding-inline: 2rem;
+            padding-top: 2rem;
         }
     }
 }
@@ -108,4 +109,8 @@ a[href] { cursor: pointer; }
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+@media print {
+    #main-content { padding-left: 0 !important; }
 }

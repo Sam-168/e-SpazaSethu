@@ -24,13 +24,6 @@ function toLocalDateString(date: Date): string {
     return `${year}-${month}-${day}`;
 }
 
-function getGreeting(): string {
-    const hour = new Date().getHours();
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
-}
-
 function getTodayLabel(): string {
     return new Date().toLocaleDateString('en-ZA', {
         weekday: 'long',
@@ -108,71 +101,69 @@ export default function DashboardPage() {
 
     return (
         <main className="app-page">
-            <header className="mb-7 flex items-start justify-between gap-4 sm:mb-9">
+            <header className="mb-8 flex items-start justify-between gap-4 sm:mb-10">
                 <div className="min-w-0">
-                    <p className="text-sm font-semibold text-brand-700">{getTodayLabel()}</p>
-                    <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                        {getGreeting()}, {currentUser?.username ?? 'there'}
-                    </h1>
-                    <p className="mt-1 text-sm text-muted">Here is how your shop is doing today.</p>
+                    <p className="text-sm font-medium text-brand-700">{getTodayLabel()}</p>
+                    <h1 className="mt-2 text-3xl font-medium tracking-tight text-ink sm:text-4xl">Shop overview</h1>
+                    <p className="mt-2 text-sm text-muted">Today’s sales, stock and recent activity · {currentUser?.username}</p>
                 </div>
-                <span className="hidden shrink-0 border border-line px-3 py-1.5 text-xs font-semibold text-muted sm:inline-flex">
-                    {isAdmin ? 'Owner view' : 'Cashier view'}
+                <span className="hidden shrink-0 border-l-2 border-brand-700 px-3 py-1.5 text-xs font-medium text-muted sm:inline-flex">
+                    {isAdmin ? 'Owner' : 'Cashier'}
                 </span>
             </header>
 
-            <section aria-label="Today's performance" className="mb-8 grid grid-cols-2 border-y border-line sm:mb-10">
-                <div className="border-r border-line py-5 pr-4 sm:py-6 sm:pr-8">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Sales</p>
-                    <p className="mt-2 break-words text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
+            <section aria-label="Today's performance" className="mb-10 grid grid-cols-2 border-y border-line sm:mb-12">
+                <div className="border-l-4 border-r border-l-brand-700 border-r-line py-6 pl-4 pr-4 sm:py-8 sm:pl-6 sm:pr-8">
+                    <p className="text-sm font-medium text-muted">Sales</p>
+                    <p className="mt-3 break-words text-2xl font-medium tracking-tight text-ink sm:text-5xl">
                         {formatCurrency(dashboard?.totalSales)}
                     </p>
-                    <p className="mt-2 text-xs text-muted sm:text-sm">{transactionLabel}</p>
+                    <p className="mt-3 text-xs text-muted sm:text-sm">{transactionLabel}</p>
                 </div>
-                <div className="py-5 pl-4 sm:py-6 sm:pl-8">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Profit</p>
-                    <p className="mt-2 break-words text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
+                <div className="py-6 pl-4 sm:py-8 sm:pl-8">
+                    <p className="text-sm font-medium text-muted">Profit</p>
+                    <p className="mt-3 break-words text-2xl font-medium tracking-tight text-ink sm:text-4xl">
                         {formatCurrency(dashboard?.totalProfit)}
                     </p>
-                    <p className="mt-2 text-xs text-muted sm:text-sm">Estimated today</p>
+                    <p className="mt-3 text-xs text-muted sm:text-sm">Estimated today</p>
                 </div>
             </section>
 
-            <section aria-labelledby="quick-actions-title" className="mb-9">
-                <div className="mb-3 flex items-center justify-between">
-                    <h2 id="quick-actions-title" className="text-sm font-semibold uppercase tracking-[0.12em] text-muted">Quick actions</h2>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-3">
+            <section aria-labelledby="quick-actions-title" className="mb-12">
+                <h2 id="quick-actions-title" className="mb-4 text-sm font-medium text-muted">At the counter</h2>
+                <div className="grid gap-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
                     <Link
                         to="/pos"
-                        className="flex min-h-16 items-center justify-between bg-brand-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-800 sm:min-h-20"
+                        className="flex min-h-24 items-center justify-between bg-brand-700 px-5 text-lg font-medium text-white transition-colors hover:bg-brand-800 sm:min-h-32 sm:px-7"
                     >
                         <span className="flex items-center gap-3">
-                            <ShoppingCart aria-hidden="true" className="h-5 w-5" />
+                            <ShoppingCart aria-hidden="true" className="h-6 w-6" />
                             New sale
                         </span>
-                        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                        <ArrowRight aria-hidden="true" className="h-5 w-5" />
                     </Link>
-                    <Link
-                        to={isAdmin ? '/products/new' : '/products'}
-                        className="flex min-h-14 items-center justify-between border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand-500 hover:text-brand-800 sm:min-h-20"
-                    >
-                        <span className="flex items-center gap-3">
-                            <PackagePlus aria-hidden="true" className="h-5 w-5 text-brand-700" />
-                            {isAdmin ? 'Add product' : 'View products'}
-                        </span>
-                        <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted" />
-                    </Link>
-                    <Link
-                        to={isAdmin ? '/stocktake' : '/sales'}
-                        className="flex min-h-14 items-center justify-between border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand-500 hover:text-brand-800 sm:min-h-20"
-                    >
-                        <span className="flex items-center gap-3">
-                            <ClipboardList aria-hidden="true" className="h-5 w-5 text-brand-700" />
-                            {isAdmin ? 'Start stocktake' : 'Sales history'}
-                        </span>
-                        <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted" />
-                    </Link>
+                    <div className="divide-y divide-line border-y border-line">
+                        <Link
+                            to={isAdmin ? '/products/new' : '/products'}
+                            className="flex min-h-16 items-center justify-between px-4 text-sm font-medium text-ink transition-colors hover:bg-gray-50 hover:text-brand-800"
+                        >
+                            <span className="flex items-center gap-3">
+                                <PackagePlus aria-hidden="true" className="h-5 w-5 text-muted" />
+                                {isAdmin ? 'Add product' : 'View products'}
+                            </span>
+                            <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted" />
+                        </Link>
+                        <Link
+                            to={isAdmin ? '/stocktake' : '/sales'}
+                            className="flex min-h-16 items-center justify-between px-4 text-sm font-medium text-ink transition-colors hover:bg-gray-50 hover:text-brand-800"
+                        >
+                            <span className="flex items-center gap-3">
+                                <ClipboardList aria-hidden="true" className="h-5 w-5 text-muted" />
+                                {isAdmin ? 'Start stocktake' : 'Sales history'}
+                            </span>
+                            <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted" />
+                        </Link>
+                    </div>
                 </div>
             </section>
 
@@ -268,8 +259,8 @@ function DashboardSkeleton() {
                 <div className="mt-3 h-8 w-64 max-w-full bg-gray-200" />
                 <div className="mt-2 h-3.5 w-52 max-w-full bg-gray-100" />
             </div>
-            <div className="mb-9 grid grid-cols-2 border-y border-line">
-                <div className="border-r border-line py-6 pr-5">
+            <div className="mb-10 grid grid-cols-2 border-y border-line">
+                <div className="border-l-4 border-r border-l-brand-700 border-r-line py-6 pl-4 pr-5">
                     <div className="h-3 w-16 bg-gray-200" />
                     <div className="mt-3 h-8 w-32 max-w-full bg-gray-200" />
                 </div>
@@ -278,10 +269,9 @@ function DashboardSkeleton() {
                     <div className="mt-3 h-8 w-32 max-w-full bg-gray-200" />
                 </div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-                <div className="h-16 bg-brand-100 sm:h-20" />
-                <div className="h-16 border border-line bg-white sm:h-20" />
-                <div className="h-16 border border-line bg-white sm:h-20" />
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+                <div className="h-24 bg-brand-100 sm:h-32" />
+                <div className="h-32 border-y border-line bg-white" />
             </div>
             <div className="mt-10 grid gap-10 lg:grid-cols-2">
                 <div className="h-48 border-y border-line bg-white" />

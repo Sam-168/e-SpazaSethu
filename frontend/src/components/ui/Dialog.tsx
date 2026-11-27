@@ -30,7 +30,7 @@ export function Dialog({ open, title, description, children, confirmLabel, cance
     return (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
             <button type="button" aria-label="Close dialog" className="absolute inset-0 cursor-default bg-black/45" onClick={() => !busy && onClose()} />
-            <section role="dialog" aria-modal="true" aria-labelledby="dialog-title" className="relative w-full max-w-md rounded-t-2xl bg-white p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] sm:rounded-2xl">
+            <section role="dialog" aria-modal="true" aria-labelledby="dialog-title" className="relative w-full max-w-md rounded-t-xl border-t-4 border-brand-700 bg-white p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:rounded-xl">
                 <div className="flex items-start gap-3">
                     <div className="min-w-0 flex-1">
                         <h2 id="dialog-title" className="text-lg font-semibold text-ink">{title}</h2>

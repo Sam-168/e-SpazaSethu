@@ -16,5 +16,5 @@ const toneClasses: Record<StatusTone, string> = {
 };
 
 export function StatusBadge({ children, tone = 'neutral' }: StatusBadgeProps) {
-    return <span className={cn('inline-flex min-h-6 items-center rounded-full px-2.5 text-xs font-semibold', toneClasses[tone])}>{children}</span>;
+    return <span className={cn('inline-flex min-h-6 items-center rounded-md px-2 text-xs font-medium', toneClasses[tone])}>{children}</span>;
 }

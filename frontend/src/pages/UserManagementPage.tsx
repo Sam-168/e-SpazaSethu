@@ -207,7 +207,7 @@ export default function UserManagementPage() {
             )}
             {!loading && !loadError && users.length > 0 && (
                 <div className="border-y border-line bg-white">
-                    <div className="hidden grid-cols-[minmax(0,1.2fr)_0.7fr_0.7fr_1fr_auto] gap-4 border-b border-line px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted md:grid">
+                    <div className="hidden grid-cols-[minmax(0,1.2fr)_0.7fr_0.7fr_1fr_auto] gap-4 border-b border-line px-4 py-3 text-xs font-medium text-muted md:grid">
                         <span>Account</span><span>Role</span><span>Status</span><span>Last sign in</span><span className="sr-only">Actions</span>
                     </div>
                     <ul className="divide-y divide-line">

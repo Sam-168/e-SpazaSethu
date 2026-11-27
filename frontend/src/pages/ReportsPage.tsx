@@ -86,7 +86,7 @@ export default function ReportsPage() {
 
             <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
                 {([['today', 'Today'], ['last7', '7 days'], ['last30', '30 days']] as const).map(([value, label]) => (
-                    <button key={value} type="button" onClick={() => applyPreset(value)} className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold ${preset === value ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white text-muted hover:border-brand-500'}`}>{label}</button>
+                    <button key={value} type="button" onClick={() => applyPreset(value)} className={`min-h-11 shrink-0 border-b-2 px-3 text-sm font-medium transition-colors ${preset === value ? 'border-brand-700 text-brand-800' : 'border-transparent text-muted hover:border-line hover:text-ink'}`}>{label}</button>
                 ))}
             </div>
 
@@ -159,7 +159,7 @@ export default function ReportsPage() {
 }
 
 function Metric({ label, value, last = false }: { label: string; value: string; last?: boolean }) {
-    return <div className={`px-3 py-5 sm:px-5 ${last ? '' : 'border-r border-line'} [&:nth-child(2)]:border-r-0 lg:[&:nth-child(2)]:border-r`}><p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p><p className="mt-2 text-xl font-semibold text-ink sm:text-2xl">{value}</p></div>;
+    return <div className={`px-3 py-5 sm:px-5 ${last ? '' : 'border-r border-line'} [&:nth-child(2)]:border-r-0 lg:[&:nth-child(2)]:border-r`}><p className="text-xs font-medium text-muted">{label}</p><p className="mt-2 text-xl font-semibold text-ink sm:text-2xl">{value}</p></div>;
 }
 
 function SectionTitle({ title, detail }: { title: string; detail: string }) {

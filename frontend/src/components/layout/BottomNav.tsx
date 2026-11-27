@@ -12,6 +12,7 @@ import {
     Settings,
     ShoppingBasket,
     SlidersHorizontal,
+    Store,
     Users,
     X,
 } from 'lucide-react';
@@ -42,7 +43,9 @@ export default function BottomNav() {
     const isAdmin = currentUser?.role === 'ADMIN';
 
     const isActive = (path: string) =>
-        path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+        path === '/' || path === '/settings'
+            ? location.pathname === path
+            : location.pathname === path || location.pathname.startsWith(`${path}/`);
     const moreIsActive = drawerLinks.some((link) => isActive(link.path));
 
     useEffect(() => {
@@ -66,6 +69,63 @@ export default function BottomNav() {
 
     return (
         <>
+            <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line bg-white print:hidden xl:flex">
+                <div className="border-b border-line px-6 py-7">
+                    <div className="flex items-center gap-3 text-base font-semibold text-ink">
+                        <span className="grid h-9 w-9 place-items-center rounded-md bg-brand-700 text-white">
+                            <Store aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+                        </span>
+                        <span>e-SpazaSethu</span>
+                    </div>
+                    <p className="mt-3 text-xs text-muted">Sales and stock, in one place</p>
+                </div>
+                <nav aria-label="Desktop navigation" className="flex-1 overflow-y-auto px-3 py-6">
+                    <p className="mb-2 px-3 text-xs font-medium text-muted">At the counter</p>
+                    {tabs.map(({ label, path, icon: Icon }) => (
+                        <button
+                            key={path}
+                            type="button"
+                            onClick={() => navigate(path)}
+                            aria-current={isActive(path) ? 'page' : undefined}
+                            className={cn(
+                                'mb-1 flex min-h-11 w-full items-center gap-3 border-l-2 px-3 text-left text-sm font-medium transition-colors',
+                                isActive(path)
+                                    ? 'border-brand-700 text-brand-800'
+                                    : 'border-transparent text-muted hover:bg-gray-50 hover:text-ink',
+                            )}
+                        >
+                            <Icon aria-hidden="true" className="h-5 w-5 shrink-0" strokeWidth={2} />
+                            {label}
+                        </button>
+                    ))}
+                    <p className="mb-2 mt-7 px-3 text-xs font-medium text-muted">Shop records</p>
+                    {drawerLinks.filter((link) => !link.adminOnly || isAdmin).map(({ label, path, icon: Icon }) => (
+                        <button
+                            key={path}
+                            type="button"
+                            onClick={() => navigate(path)}
+                            aria-current={isActive(path) ? 'page' : undefined}
+                            className={cn(
+                                'mb-1 flex min-h-11 w-full items-center gap-3 border-l-2 px-3 text-left text-sm font-medium transition-colors',
+                                isActive(path)
+                                    ? 'border-brand-700 text-brand-800'
+                                    : 'border-transparent text-muted hover:bg-gray-50 hover:text-ink',
+                            )}
+                        >
+                            <Icon aria-hidden="true" className="h-5 w-5 shrink-0" strokeWidth={2} />
+                            {label}
+                        </button>
+                    ))}
+                </nav>
+                <div className="border-t border-line px-4 py-4">
+                    <p className="truncate px-2 text-sm font-medium text-ink">{currentUser?.username}</p>
+                    <p className="px-2 text-xs text-muted">{isAdmin ? 'Owner' : 'Cashier'}</p>
+                    <button type="button" onClick={logout} className="mt-3 flex min-h-11 w-full items-center gap-3 px-2 text-left text-sm text-muted hover:text-ink">
+                        <LogOut aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+                        Log out
+                    </button>
+                </div>
+            </aside>
             {drawerOpen && (
                 <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
                     <button
@@ -127,7 +187,7 @@ export default function BottomNav() {
 
             <nav
                 aria-label="Primary navigation"
-                className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white print:hidden"
+                className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white print:hidden xl:hidden"
                 style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
             >
                 <div className="mx-auto grid max-w-lg grid-cols-4">
@@ -140,11 +200,11 @@ export default function BottomNav() {
                                 onClick={() => navigate(path)}
                                 aria-current={active ? 'page' : undefined}
                                 className={cn(
-                                    'flex min-h-16 flex-col items-center justify-center gap-1 px-2 text-xs font-medium transition-colors',
-                                    active ? 'text-brand-700' : 'text-gray-500 hover:text-ink',
+                                    'flex min-h-16 flex-col items-center justify-center gap-1 border-t-2 px-2 text-xs font-medium transition-colors',
+                                    active ? 'border-brand-700 text-brand-800' : 'border-transparent text-gray-500 hover:text-ink',
                                 )}
                             >
-                                <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={active ? 2.4 : 1.9} />
+                                <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
                                 <span>{label}</span>
                             </button>
                         );
@@ -155,11 +215,11 @@ export default function BottomNav() {
                         aria-expanded={drawerOpen}
                         aria-haspopup="dialog"
                         className={cn(
-                            'flex min-h-16 flex-col items-center justify-center gap-1 px-2 text-xs font-medium transition-colors',
-                            moreIsActive ? 'text-brand-700' : 'text-gray-500 hover:text-ink',
+                            'flex min-h-16 flex-col items-center justify-center gap-1 border-t-2 px-2 text-xs font-medium transition-colors',
+                            moreIsActive ? 'border-brand-700 text-brand-800' : 'border-transparent text-gray-500 hover:text-ink',
                         )}
                     >
-                        <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={moreIsActive ? 2.4 : 1.9} />
+                        <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
                         <span>More</span>
                     </button>
                 </div>

@@ -86,7 +86,7 @@ export default function SettingsPage() {
             {message && <div role="status" className="mb-6 flex items-start gap-3 border-l-4 border-brand-700 bg-brand-50 px-4 py-3 text-sm text-brand-900"><ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" /><span className="flex-1">{message}</span><button type="button" className="font-semibold" onClick={() => setMessage(null)}>Dismiss</button></div>}
 
             <section className="mb-8">
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Your account</h2>
+                <h2 className="mb-3 text-sm font-medium text-muted">Your account</h2>
                 <div className="border-y border-line bg-white">
                     <div className="flex items-center gap-4 px-4 py-5">
                         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700"><UserRound aria-hidden="true" className="h-5 w-5" /></span>
@@ -98,7 +98,7 @@ export default function SettingsPage() {
             </section>
 
             {isAdmin && <section className="mb-8">
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Administration</h2>
+                <h2 className="mb-3 text-sm font-medium text-muted">Administration</h2>
                 <form onSubmit={saveStore} className="mb-5 border-y border-line bg-white px-4 py-5">
                     <div className="mb-4 flex items-center gap-3"><Store className="h-5 w-5 text-brand-700" /><div><h3 className="font-semibold text-ink">Store identity</h3><p className="text-sm text-muted">Used consistently across devices and receipts.</p></div></div>
                     <div className="grid gap-4 sm:grid-cols-[1fr_11rem_auto] sm:items-end"><TextField label="Shop name" value={shopName} onChange={event=>setShopName(event.target.value)} maxLength={120} /><label><span className="mb-1.5 block text-sm font-medium text-ink">Currency</span><select value={currencyCode} onChange={event=>setCurrencyCode(event.target.value)} className="min-h-12 w-full rounded-lg border border-line bg-white px-3.5 outline-none focus:border-brand-700 focus:ring-3 focus:ring-brand-100"><option value="ZAR">ZAR — Rand</option><option value="USD">USD — Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound</option></select></label><Button type="submit" loading={storeSaving} leadingIcon={<Save className="h-4 w-4" />}>Save</Button></div>
@@ -110,7 +110,7 @@ export default function SettingsPage() {
             </section>}
 
             <section>
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Session</h2>
+                <h2 className="mb-3 text-sm font-medium text-muted">Session</h2>
                 <div className="border-y border-line bg-white">
                     <button type="button" onClick={logout} className="flex min-h-16 w-full items-center gap-4 px-4 py-3 text-left text-red-700 hover:bg-red-50">
                         <LogOut aria-hidden="true" className="h-5 w-5 shrink-0" />

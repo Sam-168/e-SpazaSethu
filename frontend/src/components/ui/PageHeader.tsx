@@ -10,8 +10,8 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, onBack, action }: PageHeaderProps) {
     return (
-        <header className="mb-6 border-b border-line pb-4">
-            <div className="flex min-h-11 items-center gap-3">
+        <header className="mb-8 border-b border-line pb-5">
+            <div className="flex min-h-11 flex-wrap items-center gap-3 sm:flex-nowrap">
                 {onBack && (
                     <button
                         type="button"
@@ -22,9 +22,9 @@ export function PageHeader({ title, description, onBack, action }: PageHeaderPro
                         <ArrowLeft aria-hidden="true" className="h-5 w-5" />
                     </button>
                 )}
-                <div className="min-w-0 flex-1">
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink">{title}</h1>
-                    {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
+                <div className="min-w-0 flex-1 basis-48">
+                    <h1 className="text-2xl font-medium tracking-tight text-ink sm:text-3xl">{title}</h1>
+                    {description && <p className="mt-1 text-sm leading-6 text-muted">{description}</p>}
                 </div>
                 {action}
             </div>
